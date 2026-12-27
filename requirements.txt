@@ -1,0 +1,8 @@
+# Install torch first, with the build for your GPU: https://pytorch.org/get-started/locally/
+ultralytics
+opencv-python
+numpy
+scipy
+lap
+open_clip_torch
+spandrel   # only for pipeline/upscale.py

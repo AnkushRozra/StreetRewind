@@ -1,0 +1,122 @@
+{
+  "_note": "Vehicle frame: X forward, Y left, Z up (metres, origin = centre of car on the ground). yaw/pitch/roll in degrees (pitch = tilt down). f = fisheye focal length in tile pixels per radian (equidistant model r = f*theta), aspect = vertical/horizontal pixel scale, cx/cy = optical centre in tile pixels. tile = [x, y, w, h] inside the 1280x720 quad frame. mask = [cx, cy, rx, ry] ellipse of usable image; bodyV = tile row below which our own car body is visible (Advanced view ignores those pixels).",
+  "car": {
+    "length": 4.4,
+    "width": 1.82,
+    "height": 1.55
+  },
+  "cameras": {
+    "front": {
+      "tile": [
+        0,
+        0,
+        640,
+        340
+      ],
+      "pos": [
+        2.15,
+        0.0,
+        0.65
+      ],
+      "yaw": 0,
+      "pitch": 5,
+      "roll": 0,
+      "f": 230,
+      "aspect": 0.944,
+      "cx": 320,
+      "cy": 170,
+      "maxDeg": 80,
+      "mask": [
+        320,
+        150,
+        275,
+        168
+      ],
+      "bodyV": 999
+    },
+    "rear": {
+      "tile": [
+        640,
+        0,
+        640,
+        340
+      ],
+      "pos": [
+        -2.2,
+        0.0,
+        0.95
+      ],
+      "yaw": 180,
+      "pitch": 15,
+      "roll": 0,
+      "f": 200,
+      "aspect": 0.944,
+      "cx": 320,
+      "cy": 170,
+      "maxDeg": 92,
+      "mask": [
+        330,
+        150,
+        340,
+        260
+      ],
+      "bodyV": 200
+    },
+    "left": {
+      "tile": [
+        0,
+        340,
+        640,
+        340
+      ],
+      "pos": [
+        0.85,
+        0.95,
+        1.0
+      ],
+      "yaw": 90,
+      "pitch": 24,
+      "roll": 0,
+      "f": 190,
+      "aspect": 0.944,
+      "cx": 320,
+      "cy": 170,
+      "maxDeg": 95,
+      "mask": [
+        320,
+        170,
+        340,
+        250
+      ],
+      "bodyV": 250
+    },
+    "right": {
+      "tile": [
+        640,
+        340,
+        640,
+        340
+      ],
+      "pos": [
+        0.85,
+        -0.95,
+        1.0
+      ],
+      "yaw": -90,
+      "pitch": 22,
+      "roll": 0,
+      "f": 190,
+      "aspect": 0.944,
+      "cx": 320,
+      "cy": 170,
+      "maxDeg": 95,
+      "mask": [
+        320,
+        170,
+        340,
+        250
+      ],
+      "bodyV": 250
+    }
+  }
+}

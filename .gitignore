@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+node_modules/
+
+# your recordings and what is made from them
+exterior/
+exterior_hd/
+data/
+
+# downloaded model weights
+*.pt
+*.pth

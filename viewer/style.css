@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #e9ecf0; color: #1d2329; }
+#app { display: flex; height: 100vh; }
+#viz { position: relative; flex: 1 1 auto; min-width: 0; }
+#three { width: 100%; height: 100%; display: block; }
+#side { width: 560px; flex: 0 0 560px; background: #f7f8fa; border-left: 1px solid #d5dae0; display: flex; flex-direction: column; overflow-y: auto; }
+
+#hud { position: absolute; top: 18px; left: 22px; user-select: none; }
+#gears span { font-weight: 600; font-size: 15px; margin-right: 10px; color: #9aa3ad; }
+#gears span.on { color: #1d2329; }
+#speed { font-size: 64px; font-weight: 300; line-height: 1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+#unit { font-size: 13px; color: #6b7580; }
+
+#viewbtns { position: absolute; top: 18px; right: 18px; display: flex; gap: 6px; }
+#modebtns { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; background: #fff; border: 1px solid #c8ced6; border-radius: 8px; padding: 2px; }
+#modebtns button { border: 0; background: transparent; padding: 6px 16px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 13px; }
+#modebtns button.on { background: #1d2329; color: #fff; }
+#objtoggle { position: absolute; top: 56px; right: 18px; font-size: 13px; display: none; background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 6px; }
+body.advanced #objtoggle { display: block; }
+body.advanced #hud { background: rgba(255,255,255,.8); padding: 8px 14px; border-radius: 10px; }
+#viewbtns button, #transport button, #calib button {
+  border: 1px solid #c8ced6; background: #fff; border-radius: 6px; padding: 5px 11px; cursor: pointer; font: inherit; font-size: 13px; }
+#viewbtns button.on { background: #1d2329; color: #fff; border-color: #1d2329; }
+#stats { position: absolute; bottom: 12px; left: 22px; font-size: 12px; color: #6b7580; }
+
+#clipbar { display: flex; gap: 12px; align-items: center; padding: 10px 12px; font-size: 13px; }
+#clipbar select { flex: 1; padding: 4px; }
+#videowrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+#video, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#transport { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 13px; }
+#seek { flex: 1; }
+#time { font-variant-numeric: tabular-nums; width: 70px; text-align: right; }
+
+#calib { padding: 6px 12px 16px; font-size: 13px; }
+#calib summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+#calib .row { display: flex; gap: 6px; margin: 6px 0 10px; }
+.slider { display: grid; grid-template-columns: 70px 1fr 64px; gap: 8px; align-items: center; margin: 3px 0; }
+.slider input[type=number] { width: 64px; font: inherit; font-size: 12px; }
+.hint { color: #6b7580; font-size: 12px; }

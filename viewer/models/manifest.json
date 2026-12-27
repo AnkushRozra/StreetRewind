@@ -1,0 +1,12 @@
+{
+  "_note": "Kenney Car Kit 3.1 (CC0, www.kenney.nl). yaw = degrees to turn the model so its front faces +X after Y-up -> Z-up conversion.",
+  "types": {
+    "sedan":     { "file": "sedan.glb", "yaw": 90 },
+    "hatchback": { "file": "hatchback-sports.glb", "yaw": 90 },
+    "suv":       { "file": "suv.glb", "yaw": 90 },
+    "pickup":    { "file": "truck.glb", "yaw": 90 },
+    "van":       { "file": "van.glb", "yaw": 90 },
+    "truck":     { "file": "delivery.glb", "yaw": 90 },
+    "tractor":   { "file": "tractor.glb", "yaw": 90, "keepColor": true }
+  }
+}

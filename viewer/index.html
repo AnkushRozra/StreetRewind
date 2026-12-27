@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FSD-style replay</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <section id="viz">
+      <canvas id="three"></canvas>
+      <div id="hud">
+        <div id="gears"><span data-g="P">P</span><span data-g="R">R</span><span data-g="N">N</span><span data-g="D">D</span></div>
+        <div id="speed">0</div>
+        <div id="unit">km/h</div>
+      </div>
+      <div id="modebtns">
+        <button data-mode="basic" class="on">Basic</button>
+        <button data-mode="intermediate">Intermediate</button>
+        <button data-mode="advanced">Advanced</button>
+      </div>
+      <div id="viewbtns">
+        <button data-view="chase" class="on">Chase</button>
+        <button data-view="top">Top</button>
+        <button data-view="side">Side</button>
+        <button data-view="front">Front</button>
+        <button data-view="dash">Dash</button>
+        <button data-view="orbit">Orbit</button>
+      </div>
+      <div id="objtoggle"><label><input type="checkbox" id="showCuts" checked /> video cutouts</label><br><label><input type="checkbox" id="showObjs" /> 3D models</label></div>
+      <div id="stats"></div>
+    </section>
+
+    <aside id="side">
+      <div id="clipbar">
+        <select id="clip"></select>
+        <label><input type="checkbox" id="showBoxes" checked /> boxes</label>
+        <label><input type="checkbox" id="showGrid" /> ground grid</label>
+        <label id="hdlabel" style="display:none"><input type="checkbox" id="useHD" checked /> AI HD</label>
+      </div>
+      <div id="videowrap">
+        <video id="video" muted playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+      <div id="transport">
+        <button id="play">▶</button>
+        <input type="range" id="seek" min="0" max="1000" value="0" />
+        <span id="time">0:00</span>
+        <select id="rate"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>
+      </div>
+
+      <details id="calib">
+        <summary>Camera calibration</summary>
+        <div class="row">
+          <select id="calCam"><option>front</option><option>rear</option><option>left</option><option>right</option></select>
+          <button id="calReset">Reset</button>
+          <button id="calDownload">Download cameras.json</button>
+        </div>
+        <div id="sliders"></div>
+        <p class="hint">Tick <b>ground grid</b> and adjust until the 1 m grid lines lie flat on the road
+          and match lane markings / kerbs in every camera. Settings are saved in this browser.</p>
+      </details>
+    </aside>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

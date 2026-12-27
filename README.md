@@ -1,16 +1,99 @@
+<div align="center">
+
 # StreetRewind
 
-**Turns ordinary 4-camera car footage into a Tesla-style 3D replay of the road.**
+**Turn ordinary 4-camera car footage into a 3D replay of the road.**
+
+Finds the traffic in a surround recording and rebuilds the scene,<br>
+so you can watch the drive again from any angle.
+
+![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![viewer: three.js](https://img.shields.io/badge/viewer-three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![detection: YOLO11](https://img.shields.io/badge/detection-YOLO11-6f42c1?style=flat-square)
+![license: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)
+
+[Get started](#get-started) · [Demo](#demo) · [How it works](#how-it-works) · [Project page](https://ankushrozra.github.io/projects/fsd-replay/)
+
+</div>
+
+## What StreetRewind does
+
+A surround recorder saves four fisheye views tiled into one video, with the speed and gear burned into the picture. It
+is hard to tell from that what was happening around the car. StreetRewind finds and follows every vehicle, person and
+animal in the four views, works out where each one was on the road, and draws the scene in a 3D viewer in your browser.
+
+It replays recordings. It does not run live, and it does not control a car.
+
+## Features
+
+- **Detects and tracks traffic.** Cars, trucks, two-wheelers, people and animals, followed from frame to frame.
+- **Names what it sees.** A second model tags vehicle type and colour, including auto-rickshaws and tractors.
+- **Reads speed and gear** from the text in the video, so it needs no connection to the car.
+- **Replays from any angle.** Chase, top, side, front, dash and orbit cameras, next to the original footage.
+- **Three views.** Basic shapes, detailed models, or the real camera pictures wrapped around the car.
+- **Calibrates from driving footage.** No calibration board or rig.
+
+## Get started
+
+### Requirements
+
+- Python 3.10 or newer, and [Node.js](https://nodejs.org/)
+- An NVIDIA graphics card is strongly recommended. Processing also runs without one, but slowly
+- Your own recording: one 1280×720 video with the front, rear, left and right views tiled together
+
+> [!NOTE]
+> No footage is included. The tile layout, the on-screen speed text and the camera values match one recorder and one
+> car, so expect to adjust them for yours.
+
+### Install
+
+These commands are for Windows PowerShell.
+
+```powershell
+git clone https://github.com/AnkushRozra/StreetRewind.git
+cd StreetRewind
+python -m venv .venv
+.venv\Scripts\python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+.venv\Scripts\python -m pip install -r requirements.txt
+cd viewer; npm install; cd ..
+```
+
+The second `pip` line needs PyTorch first. If you have a different card or none, get the right PyTorch command from
+[pytorch.org](https://pytorch.org/get-started/locally/).
+
+### Replay your first drive
+
+1. Put the video in a folder named `exterior/`, named `VID_YYYYMMDD_HHMMSS_GEN.mp4`. The time in the name is used to
+   learn the digits burned into the video.
+2. Find the traffic. The detection model downloads itself the first time.
+
+   ```powershell
+   .venv\Scripts\python pipeline\process.py --all
+   ```
+
+3. Add vehicle types and colours:
+
+   ```powershell
+   .venv\Scripts\python pipeline\classify.py
+   ```
+
+4. Start the viewer and open <http://localhost:8000/viewer/>:
+
+   ```powershell
+   python serve.py
+   ```
+
+If objects sit in the wrong place, [calibrate the cameras](#calibrate-the-cameras).
+
+## Demo
 
 [![Four car cameras, then the same traffic rebuilt in 3D](docs/media/demo.webp)](https://ankushrozra.github.io/projects/fsd-replay/)
 
-[Watch the full film and clips on the project page](https://ankushrozra.github.io/projects/fsd-replay/) · [Download the film (MP4)](docs/media/demo.mp4)
+[Watch the film and clips](https://ankushrozra.github.io/projects/fsd-replay/) · [Download the film (MP4)](docs/media/demo.mp4)
 
-A surround recorder saves four fisheye views (front, rear, left, right) tiled into one 1280×720 video, with the speed
-and gear burned into the picture. This project finds and tracks the traffic in each view and rebuilds the scene in 3D.
-It replays recordings; it does not run live or control a car.
+<sub>Recorded on real drives. The 3D scene is built only from the four camera views.</sub>
 
-## Screenshots
+### Screenshots
 
 <table>
 <tr>
@@ -18,116 +101,109 @@ It replays recordings; it does not run live or control a car.
 <td width="50%"><img src="docs/media/fsd-feeds.webp" alt="What the cameras saw, with each vehicle boxed and numbered"><br><sub>What the cameras saw, with each vehicle boxed and numbered</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/media/fsd-basic.webp" alt="Basic mode: position and size only"><br><sub>Basic mode: position and size only</sub></td>
-<td width="50%"><img src="docs/media/fsd-junction.webp" alt="Intermediate mode: vehicle type and colour added"><br><sub>Intermediate mode: vehicle type and colour added</sub></td>
+<td width="50%"><img src="docs/media/fsd-basic.webp" alt="Basic view: position and size only"><br><sub>Basic view: position and size only</sub></td>
+<td width="50%"><img src="docs/media/fsd-junction.webp" alt="Intermediate view: vehicle type and colour added"><br><sub>Intermediate view: vehicle type and colour added</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>More camera angles</b></summary>
+<br>
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/fsd-chase.webp" alt="Chase"><br><sub>Chase</sub></td>
+<td width="50%"><img src="docs/media/fsd-front.webp" alt="Front, looking back"><br><sub>Front, looking back</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/media/fsd-chase.webp" alt="Chase view"><br><sub>Chase view</sub></td>
-<td width="50%"><img src="docs/media/fsd-front.webp" alt="Front view, looking back"><br><sub>Front view, looking back</sub></td>
+<td width="50%"><img src="docs/media/fsd-side.webp" alt="Side"><br><sub>Side</sub></td>
+<td width="50%"><img src="docs/media/fsd-top.webp" alt="Top"><br><sub>Top</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/media/fsd-side.webp" alt="Side view"><br><sub>Side view</sub></td>
-<td width="50%"><img src="docs/media/fsd-top.webp" alt="Top view"><br><sub>Top view</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/media/fsd-orbit.webp" alt="Orbit view"><br><sub>Orbit view</sub></td>
+<td width="50%"><img src="docs/media/fsd-orbit.webp" alt="Orbit"><br><sub>Orbit</sub></td>
 <td width="50%"><img src="docs/media/fsd-grid.webp" alt="Calibration check with a one-metre grid"><br><sub>Calibration check with a one-metre grid</sub></td>
 </tr>
 </table>
 
+</details>
+
 ## How it works
 
-```
-exterior/*.mp4 ──► pipeline/process.py ──► data/<clip>.json ──► viewer/ (three.js)
-                   YOLO11 + ByteTrack per      raw pixel boxes,     fisheye → ground projection,
-                   camera, overlay OCR         track ids, speed     smoothing, 3D scene, calibration
-```
-
-## Setup (once)
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
-.venv\Scripts\python -m pip install -r requirements.txt
-cd viewer; npm install; cd ..
+```mermaid
+flowchart LR
+  A[Tiled video] --> B[Detect and track<br>YOLO11 + ByteTrack] --> D[Place on the road]
+  A --> C[Read speed and gear] --> D
+  B --> E[Tag type and colour<br>CLIP] --> D
+  D --> F[3D viewer<br>three.js]
 ```
 
-## Process clips
+`process.py` writes `data/<clip>.json` with the raw boxes, track ids and speed. `classify.py` adds
+`data/<clip>.tracks.json`, voting over each track's five clearest pictures. The viewer turns those boxes into road
+positions using the camera model in `viewer/cameras.json`.
 
-No recordings are included. Put your own in `exterior/`, named `VID_YYYYMMDD_HHMMSS_GEN.mp4`: the time in the name is
-used to learn the digits burned into the video. The camera values in `viewer/cameras.json` fit one car, so expect to
-calibrate for yours. The YOLO weights download themselves on the first run.
+## Using the viewer
 
-```powershell
-.venv\Scripts\python pipeline\process.py exterior\VID_20260101_120000_GEN.mp4
-.venv\Scripts\python pipeline\process.py --all
-```
+| Control | Action |
+|---|---|
+| Space | Play or pause |
+| ← / → | Step one frame (hold Shift for 2 seconds) |
+| Drag, scroll | Move and zoom the camera |
 
-Options: `--model yolo11s.pt` (faster) / `yolo11m.pt` (default), `--stride 1` (every frame; default 2 = 15 Hz).
+**Basic** shows simple shapes, **Intermediate** uses a model for each vehicle type, and **Advanced** wraps the four real
+camera pictures around the car. The dark band beside the car in Advanced is ground that no camera can see.
 
-## View
+## Calibrate the cameras
 
-```powershell
-python serve.py
-```
-
-Open http://localhost:8000/viewer/ . Space = play/pause, ←/→ = step (Shift = 2 s).
-
-## AI object tagging (for Intermediate)
-
-```powershell
-.venv\Scripts\python pipeline\classify.py
-```
-
-Tags every track using CLIP (zero-shot): vehicle type (hatchback / sedan / SUV / auto-rickshaw /
-pickup / van / truck / bus / tractor, motorcycle / scooter / bicycle, cow / dog) and body colour,
-voted over each track's 5 clearest crops → `data/<clip>.tracks.json`.
-
-## Camera calibration (automatic)
+**Automatically,** from a few processed drives:
 
 ```powershell
 .venv\Scripts\python pipeline\calibrate.py --out pipeline\cameras_stage1.json
 .venv\Scripts\python pipeline\calibrate_seams.py --in pipeline\cameras_stage1.json --out viewer\cameras.json
 ```
 
-1. `calibrate.py` — orientation + lens of each camera from the driving footage: every static point
-   (trees, buildings, kerbs) must move consistently with the car's own forward motion (epipolar constraint).
-2. `calibrate_seams.py` — front/rear focal length and mount heights by making the overlapping
-   corners of the four ground projections agree.
+The first step uses the fact that anything fixed, like a tree or a kerb, must move consistently with the car. The
+second makes the overlapping corners of the four views agree.
 
-## Views
+**By hand,** in the viewer: open **Camera calibration**, tick **ground grid** and pause where lane markings are clear.
+Adjust each camera until the one-metre grid lies flat on the road. Start with pitch, then focal, cx and cy, then yaw and
+roll. **Download cameras.json** saves the result; replace `viewer/cameras.json` with it.
 
-- **Basic** — clean rendered scene (ego car, detected objects as simple shapes, cosmetic lanes).
-- **Intermediate** — Tesla-style: each object drawn with a model for its AI-detected type and colour.
-  Vehicle models: [Kenney Car Kit](https://kenney.nl/assets/car-kit) (CC0) listed in
-  `viewer/models/manifest.json`, recoloured to the detected paint colour and stretched to real dimensions.
-  Bus, auto-rickshaw, two-wheelers, people and animals use built-in models.
-- **Advanced** — the four real camera feeds projected on the GPU onto a 3D "bowl" around the car
-  (flat ground near the car, curved walls further out), so you can swing the camera to any angle
-  over the real video. Tick **3D objects** to overlay the detected objects.
+## Options
 
-Camera angles: Chase, Top, Side, Front, Orbit (auto-rotates); drag/scroll to adjust any of them.
-The dark band right beside the car is ground none of the cameras can see.
+| Command | Meaning |
+|---|---|
+| `process.py <video>` | Process one video instead of `--all` |
+| `--model yolo11s.pt` | A smaller, faster detection model (default `yolo11m.pt`) |
+| `--stride 1` | Use every frame (default 2) |
+| `serve.py 9000` | Use another port |
 
-## Calibrating the cameras
+## Project layout
 
-Positions are only as good as the camera model. Open **Camera calibration**, tick
-**ground grid**, pause on a frame with clear lane markings/kerbs and adjust each
-camera (pitch first, then focal / cx / cy, then yaw/roll) until the 1 m grid lies
-flat on the road and the red ego-footprint outline hugs the car body. The values
-are stored in the browser; use *Download cameras.json* and replace
-`viewer/cameras.json` to make them the default.
+```
+pipeline/process.py            detection, tracking, speed and gear
+pipeline/classify.py           vehicle type and colour
+pipeline/calibrate*.py         automatic calibration
+pipeline/upscale.py            optional: a sharper video (needs FFmpeg and Real-ESRGAN weights)
+viewer/                        the 3D viewer
+serve.py                       local web server
+```
 
-## Known limitations (v1)
+## Limits
 
-- Camera intrinsics/extrinsics are estimated by eye, so distances are approximate.
-- Lane lines in the 3D view are cosmetic (assumed straight lanes scrolling with speed),
-  not detected.
-- Ego motion is speed-only (no steering / yaw rate), so other objects' headings are rough.
-- Distance comes from where a box touches the ground; occluded or cut-off boxes
-  (very close objects at the tile edge) are less accurate.
+- Distances are approximate, especially for objects that are partly hidden or very close.
+- Lane lines in the 3D scene are decoration. They are not detected.
+- Only speed is known, not steering, so the direction other vehicles face is rough.
+
+## Contributing
+
+Bug reports and ideas are welcome: [open an issue](https://github.com/AnkushRozra/StreetRewind/issues) or send a pull request.
+Good places to start:
+
+- Support for other recorders and tile layouts
+- Lane detection
+- Steering estimated from the video
 
 ## License
 
-[AGPL-3.0](LICENSE), because the detector, [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), is AGPL-3.0. The vehicle models are from the
-[Kenney Car Kit](https://kenney.nl/assets/car-kit) (CC0). Not affiliated with Tesla.
+[AGPL-3.0](LICENSE), because the detector, [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), is AGPL-3.0.
+The vehicle models are from the [Kenney Car Kit](https://kenney.nl/assets/car-kit) (CC0).
